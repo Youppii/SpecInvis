@@ -2,31 +2,35 @@ package net.blockey.specinvis.client;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.minecraft.client.option.KeyBinding;
-import net.minecraft.client.util.InputUtil;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import org.lwjgl.glfw.GLFW;
 
 public class SpecInvisClient implements ClientModInitializer {
     public static boolean hideHeads = true;
-    private static KeyBinding toggleKey;
+    private static KeyMapping toggleKey;
 
     @Override
     public void onInitializeClient() {
-        toggleKey = new KeyBinding(
-                "Toggle Spec Visibility",
-                InputUtil.Type.KEYSYM,
-                GLFW.GLFW_KEY_H,
-                "SpecInvis"
+        KeyMapping.Category category = KeyMapping.Category.register(
+                Identifier.fromNamespaceAndPath("specinvis", "controls")
         );
-        net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper.registerKeyBinding(toggleKey);
+        toggleKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+                "Toggle Spec Visibility",
+                GLFW.GLFW_KEY_H,
+                category
+        ));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            while (toggleKey.wasPressed()) {
+            while (toggleKey.consumeClick()) {
                 hideHeads = !hideHeads;
-                client.player.sendMessage(
-                        net.minecraft.text.Text.of("Spectator heads: " + (hideHeads ? "hidden" : "visible")),
-                        true
-                );
+                if (client.player != null) {
+                    client.player.sendOverlayMessage(
+                            Component.literal("Spectator heads: " + (hideHeads ? "hidden" : "visible"))
+                    );
+                }
             }
         });
     }

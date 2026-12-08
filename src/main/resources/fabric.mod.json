@@ -1,15 +1,16 @@
 {
   "schemaVersion": 1,
   "id": "specinvis",
-  "version": "1.0-SNAPSHOT",
+  "version": "${version}",
   "name": "SpecInvis",
   "description": "Hides spectator heads client-side with a toggle keybind.",
   "authors": [ "Blockey" ],
   "contact": {},
   "depends": {
-    "fabricloader": ">=0.15.0",
-    "fabric": "*",
-    "minecraft": "1.19.4"
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}",
+    "java": ">=25"
   },
   "environment": "client",
   "entrypoints": {

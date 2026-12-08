@@ -1,9 +1,9 @@
 {
   "required": true,
   "package": "net.blockey.specinvis.client.mixin",
-  "compatibilityLevel": "JAVA_17",
+  "compatibilityLevel": "JAVA_25",
   "client": [
-    "PlayerEntityRendererMixin"
+    "LevelExtractorMixin"
   ],
   "injectors": {
     "defaultRequire": 1
